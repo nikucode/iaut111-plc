@@ -1,0 +1,2 @@
+﻿OK: equivalencia de trazas v2/v3 en 16803 scans; estados, transiciones, salidas, TON, prioridad Marcha/Paro, parada/reinicio, etapas invalidas y parpadeo coincidentes.
+LIMITACION: comparacion mediante interprete offline propio; no sustituye importacion, compilacion ni PLCSIM Siemens.

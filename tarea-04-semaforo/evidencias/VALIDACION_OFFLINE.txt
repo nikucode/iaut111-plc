@@ -1,0 +1,9 @@
+﻿OK: 309980 comprobaciones sobre XML/cables y modelo de TON offline.
+scan=10ms ciclo1=42070ms
+scan=10ms ciclo2=42080ms
+scan=10ms ciclo3=42080ms
+scan=37ms ciclo1=42513ms
+scan=37ms ciclo2=42550ms
+scan=37ms ciclo3=42550ms
+Pruebas: 3 ciclos por scan, orden, duraciones nominales con cuantizacion, exclusividad, parpadeo, Paro por etapa/fase, reinicio, etapa invalida.
+LIMITACION: interprete propio TON (inicio a primera llamada IN=true); no sustituye semantica/tiempos Siemens, importacion, compilacion ni PLCSIM.

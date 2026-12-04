@@ -1,0 +1,35 @@
+# TIA Portal: proyectos y carpetas asociadas
+*.ap19
+*.ap1x
+*.zap19
+*.zap1x
+*.plf
+*.s7s
+IM/
+Logs/
+System/
+TMP/
+UserFiles/
+Vci/
+XRef/
+AdditionalFiles/
+
+# Binarios y respaldos
+*.exe
+*.dll
+*.zip
+*.rar
+*.7z
+*.bak
+
+# Ofimática y temporales
+~$*
+*.tmp
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Revisión local (no destinada a publicación)
+_revision_local/
