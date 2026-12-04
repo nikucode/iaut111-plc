@@ -27,7 +27,8 @@ publica**; solo se documenta.
 | Simulación en PLCSIM | 3 extracciones de purga | SIMULADO PARCIAL | Traza del 2026-12-03 | 2 completas y 1 con timeout; sin botellas |
 | Integración con modelo 3D | Factory I/O / proxy | SIMULADO PARCIAL | Misma traza | Sin prueba sostenida |
 | Validación funcional | — | NO ACREDITADA | — | No hay campaña completa |
-| Networks finales | — | NO VERIFICADO | PDF reservado sin inspección visual | No se publica el PDF |
+| Networks finales | PDF de 10 páginas | INSPECCIONADO | Networks 1–31 visibles; catálogo en `docs/NETWORKS_SERIAL.md` | Corresponde a `Programa_Base_Sin Logica`; no prueba identidad con el binario entregado |
+| Escena puente | 11 entradas / 7 salidas | INSPECCIONADA | `escena/puente-io.factoryio` | Panel de señales; no contiene la mecánica 3D |
 
 ## Qué acredita la evidencia
 
@@ -48,7 +49,8 @@ publica**; solo se documenta.
 - Que el fallo de la tercera extracción se deba únicamente a la pestaña del navegador en
   segundo plano. Es la hipótesis principal, **no una causa demostrada de forma aislada**.
 - Que el binario entregado tenga exactamente 31 Networks: no se reexportó.
-- Que el PDF de Networks o el video correspondan al mismo contenido.
+- Que el PDF de Networks corresponda a `Recuperado_Solemne_3`: su portada identifica
+  `Programa_Base_Sin Logica`, pero no demuestra identidad con el binario entregado.
 - Que la dosificación mantenga el volumen dentro de tolerancia.
 
 ## Advertencia de compilación

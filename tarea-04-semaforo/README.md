@@ -48,7 +48,8 @@ genera con dos `TON` de 500 ms alternados. Todo el Ladder vive en un solo bloque
 | [`ladder/Main.xml`](ladder/Main.xml) | Exportación del OB1 (14 Networks, FlgNet V5) |
 | [`ladder/tags.tsv`](ladder/tags.tsv) | 37 tags del programa |
 | [`pruebas/RESULTADOS.md`](pruebas/RESULTADOS.md) | Qué se probó, qué se observó y qué falta |
-| [`evidencias/`](evidencias/) | Resultados de validación offline |
+| [`evidencias/diagrama-tiempos.png`](evidencias/diagrama-tiempos.png) | Diagrama temporal propio del ciclo |
+| [`evidencias/`](evidencias/) | Diagrama y resultados de validación offline |
 
 ## Estado en una línea
 

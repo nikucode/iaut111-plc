@@ -62,6 +62,9 @@ fueron la versión entregada** y no se presentan como solución final.
 | [`docs/PUESTA_EN_MARCHA.md`](docs/PUESTA_EN_MARCHA.md) | Procedimiento paso a paso |
 | [`docs/PRUEBAS_Y_RESULTADOS.md`](docs/PRUEBAS_Y_RESULTADOS.md) | Resultados por versión y límites |
 | [`docs/LECCIONES.md`](docs/LECCIONES.md) | Aprendizajes de comunicación y estado |
+| [`docs/NETWORKS_SERIAL.md`](docs/NETWORKS_SERIAL.md) | Catálogo propio de las 31 Networks seriales |
+| [`escena/`](escena/) | Panel puente propio: 11 entradas, 7 salidas y ficha de procedencia |
+| [`evidencias/README.md`](evidencias/README.md) | Procedencia y alcance de imágenes, traza y resultados |
 
 ## Estado en una línea
 
@@ -72,7 +75,10 @@ extracciones de purga registradas); **no validada**. Ver [`ESTADO.md`](ESTADO.md
 
 - Proyecto TIA, respaldos, `PEData.plf` ni binarios.
 - `FC9000`, plantillas, modelo 3D original ni HTML del curso.
-- Video de la entrega y PDF de Networks.
+- Video de la entrega y PDF de Networks. El PDF se inspeccionó visualmente, pero no se
+  redistribuye porque incluye la Network 1 y la llamada a `FC9000`.
 - Credenciales, rutas locales o nombres de personas.
 
 El binario del proyecto contiene datos del equipo donde se guardó; por eso no se publica.
+La escena publicada representa únicamente el puente de señales; no contiene la mecánica
+3D, que depende del modelo HTML externo.

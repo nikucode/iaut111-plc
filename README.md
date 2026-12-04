@@ -1,74 +1,108 @@
-# IAUT111 — Laboratorio de PLC
+# IAUT111 — Portafolio de automatización industrial
 
-Material pedagógico de tres trabajos de laboratorio resueltos con **Siemens S7-1200**,
-**TIA Portal V19** y **S7-PLCSIM**, más un modelo 3D interactivo para la dosificadora.
-El objetivo no es solo mostrar el programa: cada carpeta explica el problema, la
-arquitectura, el Ladder, lo que se comprobó y lo que quedó pendiente.
+Tres soluciones académicas de control secuencial desarrolladas para **Siemens S7-1200**
+con **TIA Portal V19**, **S7-PLCSIM**, Factory I/O y comunicación OPC. El repositorio
+prioriza trazabilidad: separa diseño, compilación, simulación y validación, y publica
+artefactos propios revisables sin redistribuir proyectos TIA ni material del curso.
 
-> **Criterio central:** compilar no es funcionar. Los estados `DISEÑADO`, `COMPILADO`,
-> `SIMULADO` y `VALIDADO` se usan con el significado estricto de
-> [`docs/CRITERIOS_DE_VALIDACION.md`](docs/CRITERIOS_DE_VALIDACION.md).
+> Los estados `DISEÑADO`, `COMPILADO`, `SIMULADO` y `VALIDADO` siguen criterios
+> explícitos: [criterios de validación](docs/CRITERIOS_DE_VALIDACION.md).
 
-## Trabajos incluidos
+## Vista rápida
 
-| Carpeta | Tema | Estado técnico | Evidencia publicada |
+| Estacionamiento — escena Factory I/O | Semáforo — ciclo de 42 s | Dosificadora — puente de E/S |
+|---|---|---|
+| ![Vista del estacionamiento](tarea-03-estacionamiento/evidencias/vista-escena.png) | ![Diagrama temporal del semáforo](tarea-04-semaforo/evidencias/diagrama-tiempos.png) | ![Vista del puente de E/S](solemne-dosificadora-rotativa/evidencias/vista-puente-io.png) |
+| 18 Networks · 69 tags · 16 cupos | 14 Networks · 37 tags · 8 etapas | 31 Networks · 11 entradas · 7 salidas |
+
+Las miniaturas de Factory I/O son las vistas embebidas en las escenas publicadas. La
+escena de la dosificadora es un **panel puente**; la mecánica se representa en un modelo
+HTML externo que no forma parte de esta publicación.
+
+## Proyectos y evidencia
+
+| Proyecto | Problema y decisión principal | Estado acreditado | Artefactos clave |
 |---|---|---|---|
-| [`tarea-03-estacionamiento/`](tarea-03-estacionamiento/) | Estacionamiento de 16 cupos con dos carriles, barreras y displays | COMPILADO (histórico: 0 errores, 1 advertencia); P01–P16 pendientes | Extracto del registro de compilación |
-| [`tarea-04-semaforo/`](tarea-04-semaforo/) | Semáforo de dos vías con ciclo de 42 s y pasos peatonales | COMPILADO y SIMULADO (documentado); validación parcial | Ladder, mapa de tags y resultados de validación offline |
-| [`solemne-dosificadora-rotativa/`](solemne-dosificadora-rotativa/) | Dosificadora rotativa de 8 posiciones con modelo 3D | COMPILADO (variante serial); SIMULACIÓN PARCIAL; versión final no validada | Documentación de ingeniería y resultados históricos |
+| [Tarea 3 — Estacionamiento](tarea-03-estacionamiento/) | Dos carriles, barreras, conteo 0..16 y prioridad de salida. Diseño por eventos y un escritor por actuador. | **COMPILADO** histórico: 0 errores, 1 advertencia. Sin simulación registrada. | [18 Networks](tarea-03-estacionamiento/docs/LADDER.md), [69 tags](tarea-03-estacionamiento/ladder/tags.tsv), [3 DB](tarea-03-estacionamiento/ladder/db/), [escena](tarea-03-estacionamiento/escena/estacionamiento.factoryio), [compilación](tarea-03-estacionamiento/evidencias/COMPILACION_20261105.md) |
+| [Tarea 4 — Semáforo](tarea-04-semaforo/) | Cruce de dos vías y peatones. Ocho etapas, `EtapaScan` y temporizadores independientes. | **COMPILADO** y **SIMULADO** según evidencia histórica; validación parcial. | [Main.xml](tarea-04-semaforo/ladder/Main.xml), [37 tags](tarea-04-semaforo/ladder/tags.tsv), [diagrama](tarea-04-semaforo/evidencias/diagrama-tiempos.png), [resultados](tarea-04-semaforo/pruebas/RESULTADOS.md) |
+| [Solemne — Dosificadora](solemne-dosificadora-rotativa/) | Estrella de 8 posiciones, purga, llenado y extracción. Interlocks mecánicos y secuencia serial. | **COMPILADO** histórico; **SIMULADO PARCIAL**; no validado. | [31 Networks](solemne-dosificadora-rotativa/docs/NETWORKS_SERIAL.md), [mapa E/S](solemne-dosificadora-rotativa/docs/MAPA_SENALES.md), [escena puente](solemne-dosificadora-rotativa/escena/puente-io.factoryio), [traza](solemne-dosificadora-rotativa/evidencias/traza-serial-20261203.jsonl) |
 
-Ninguna de las tres carpetas incluye proyectos TIA (`.ap19`, `.zap19`), binarios de
-PLCSIM, videos ni PDF originales. Las razones están en
-[`CONTRIBUTING.md`](CONTRIBUTING.md).
+## Arquitectura común
 
-## Estructura
-
-```text
-.
-├── README.md
-├── CONTRIBUTING.md
-├── docs/
-│   ├── ENTORNO_DE_TRABAJO.md
-│   ├── CRITERIOS_DE_VALIDACION.md
-│   └── REFERENCIAS.md
-├── tarea-03-estacionamiento/
-│   ├── README.md
-│   ├── ESTADO.md
-│   ├── docs/          diseño y Ladder
-│   ├── ladder/        tags y bloques de datos
-│   ├── pruebas/       plan pendiente
-│   └── evidencias/    extracto de compilación
-├── tarea-04-semaforo/
-│   ├── README.md
-│   ├── ESTADO.md
-│   ├── docs/          secuencia, Ladder, comunicación e informe
-│   ├── ladder/        Main.xml y tags.tsv
-│   └── pruebas/       resultados y límites
-└── solemne-dosificadora-rotativa/
-    ├── README.md
-    ├── ESTADO.md
-    └── docs/          arquitectura, señales, secuencia, comunicación, pruebas
+```mermaid
+flowchart LR
+    R[Requisitos y mapa E/S] --> L[Ladder / FlgNet]
+    L --> T[TIA Portal V19]
+    T --> P[S7-PLCSIM]
+    P --> F[Factory I/O]
+    P --> O[OPC / proxy]
+    F --> V[Visualización del proceso]
+    O --> V
+    L --> Q[Pruebas estructurales offline]
 ```
 
-## Qué se puede reproducir con este repositorio
+Cada solución mantiene una fuente de verdad para el estado, limita escritores por salida
+y documenta por separado los resultados de Siemens y los del intérprete offline.
 
-- Reconstruir el Ladder de Tarea 4 importando `ladder/Main.xml` y creando los tags de
-  `ladder/tags.tsv` en un proyecto V19 nuevo.
-- Revisar el diseño de Tarea 3, sus 69 tags y sus tres bloques de datos exportados.
-- Estudiar la arquitectura y el procedimiento de puesta en marcha de la dosificadora,
-  aunque su lógica final solo existe en el proyecto TIA del autor y no se publica.
+## Competencias demostradas
 
-## Qué no se puede reproducir
+- Diseño de secuencias Ladder, interlocks, prioridades y temporización IEC.
+- Mapeo de E/S digitales y numéricas; integración PLC–simulador–visualización.
+- Exportación e inspección de FlgNet XML mediante TIA Portal Openness.
+- Diagnóstico por capas, trazas de señales y pruebas de regresión offline.
+- Gestión de versiones y evidencia: resultados, límites y procedencia explícitos.
 
-- La compilación histórica de Tarea 3 no se repite hoy: no se incluye el proyecto base
-  ni el bloque `FC9000` del que depende su Network 1.
-- Las pruebas de PLCSIM, Factory I/O y OPC de Tarea 4 no se incluyen como registros
-  crudos; se resumen en [`pruebas/RESULTADOS.md`](tarea-04-semaforo/pruebas/RESULTADOS.md).
-- La dosificadora no incluye binarios ni el modelo 3D original del curso.
+## Tecnologías
 
-## Autoría y licencia
+| Capa | Herramientas |
+|---|---|
+| Control | Siemens S7-1200, LAD, TIA Portal/Openness V19 |
+| Simulación | S7-PLCSIM V19, Factory I/O 2.5.10 |
+| Comunicación | NetToPLCSim, OPC, Web API y proxy HTTP/S7 |
+| Evidencia | XML FlgNet, TSV, JSON/JSONL, Mermaid, C# y PowerShell |
 
-Contenido y código propios publicados bajo el alias **nikucode**.
-No se ha aplicado todavía una licencia; la recomendación está en
-[`CONTRIBUTING.md`](CONTRIBUTING.md#licencia-propuesta). Hasta que exista una licencia
-explícita, el material no concede derechos de reutilización.
+## Metodología
+
+1. Traducir requisitos a señales, estados e invariantes.
+2. Diseñar la secuencia y resolver prioridades antes de implementar.
+3. Mantener un único escritor por actuador y temporizadores con instancia propia.
+4. Compilar en una copia controlada y conservar evidencia verificable.
+5. Simular por capas; registrar trazas y distinguir observación de inferencia.
+6. Publicar solo material propio, anonimizado y con límites reproducibles.
+
+## Reproducción
+
+- **Tarea 3:** revisar las 18 Networks, crear los 69 tags y tres DB; el OB1 completo no
+  se publica porque su Network 1 depende de `FC9000`, bloque del curso.
+- **Tarea 4:** crear un proyecto V19, cargar los 37 tags e importar
+  [`Main.xml`](tarea-04-semaforo/ladder/Main.xml) en un OB1 vacío.
+- **Dosificadora:** abrir la escena puente en Factory I/O 2.5.10 para revisar el mapeo;
+  la traza permite analizar la prueba histórica sin ejecutar el sistema.
+
+No se ejecutaron nuevas compilaciones ni simulaciones para preparar esta publicación.
+Consulte el [entorno](docs/ENTORNO_DE_TRABAJO.md) y cada `ESTADO.md` antes de reproducir.
+
+## Limitaciones y aprendizajes
+
+- Compilar prueba consistencia estructural, no comportamiento.
+- Las pruebas offline no sustituyen a Siemens ni certifican seguridad industrial.
+- Tarea 3 carece de campaña funcional; Tarea 4 no tiene medición instrumentada del ciclo.
+- La dosificadora solo acredita tres extracciones de purga, una terminada por timeout.
+- No se incluyen proyectos TIA, FC9000, plantillas, videos ni material del profesor.
+
+## Navegación
+
+```text
+docs/                              criterios, entorno y referencias
+tarea-03-estacionamiento/          diseño, tags, DB, escena y compilación
+tarea-04-semaforo/                 OB1 XML, tags, diagrama y pruebas
+solemne-dosificadora-rotativa/     arquitectura, escena puente, trazas y resultados
+CONTRIBUTING.md                    procedencia, privacidad y exclusiones
+```
+
+## Autoría, referencias y permisos
+
+Contenido propio publicado bajo el alias **nikucode**. Las referencias técnicas están en
+[`docs/REFERENCIAS.md`](docs/REFERENCIAS.md). Los componentes del curso y de terceros se
+mencionan únicamente como dependencias y no se redistribuyen. No existe aún una licencia
+explícita; por tanto, el repositorio no concede derechos de reutilización.

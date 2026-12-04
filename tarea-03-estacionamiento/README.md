@@ -56,6 +56,8 @@ flowchart LR
 | [`docs/LADDER.md`](docs/LADDER.md) | Explicación de las 18 Networks |
 | [`ladder/tags.tsv`](ladder/tags.tsv) | 69 tags del programa |
 | [`ladder/db/`](ladder/db/) | Bloques de datos exportados (contador y temporizadores) |
+| [`escena/`](escena/) | Escena propia de Factory I/O 2.5.10 y ficha de procedencia |
+| [`evidencias/vista-escena.png`](evidencias/vista-escena.png) | Vista embebida en la escena |
 | [`pruebas/PLAN_PRUEBAS.md`](pruebas/PLAN_PRUEBAS.md) | 16 casos, todos pendientes |
 | [`evidencias/COMPILACION_20261105.md`](evidencias/COMPILACION_20261105.md) | Extracto del registro de compilación |
 
@@ -70,7 +72,8 @@ simulación ni validación** registradas. Ver [`ESTADO.md`](ESTADO.md).
 - `FC9000 MHJ-PLC-Lab-Function-S71200`, bloque de comunicación provisto por el curso.
   La Network 1 lo llama; **su cuerpo no se publica** y sin él el programa no compila
   de forma autónoma.
-- Para pruebas: S7-PLCSIM y una escena de Factory I/O equivalente.
+- Para pruebas: S7-PLCSIM y la escena de Factory I/O publicada. Su presencia no acredita
+  una ejecución funcional; no se conserva una traza de simulación.
 
 ## Cómo leer el Ladder
 
